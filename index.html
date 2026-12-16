@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>游戏日历 · 不错过每一次开池</title>
+<meta name="description" content="燕云十六声、明日方舟：终末地、未定事件簿与主流乙游、二游、主流游戏的新卡、限时活动、周边与新游上架日历">
+<link rel="stylesheet" href="styles.css?v=20261216a">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-kicker">GAME CALENDAR</p>
+    <h1>游戏日历</h1>
+    <p class="hero-sub">新卡 · 限时活动 · 周边 · 新游上架<br>不错过每一次开池</p>
+    <div class="hero-line"></div>
+    <p class="hero-meta" id="metaLine">正在载入…</p>
+  </div>
+</header>
+
+<nav class="tabs" id="catTabs" aria-label="分类"></nav>
+
+<div class="toolbar">
+  <div class="chips" id="typeChips" aria-label="类型筛选"></div>
+  <input class="search" id="searchInput" type="search" placeholder="搜游戏 / 角色 / 活动" aria-label="搜索">
+</div>
+
+<main id="main">
+  <section id="endingSoon"></section>
+  <section id="ongoing"></section>
+  <section id="upcoming"></section>
+  <p class="empty" id="emptyState" hidden>这一栏暂时没有条目，明早搜集更新后再来看看。</p>
+</main>
+
+<footer class="footer">
+  <p>每天早上自动搜集官方公告更新 · 日期以游戏内公告为准</p>
+  <p class="footer-small">主玩：燕云十六声 / 明日方舟：终末地 / 未定事件簿</p>
+</footer>
+
+<script src="app.js?v=20261216a"></script>
+</body>
+</html>

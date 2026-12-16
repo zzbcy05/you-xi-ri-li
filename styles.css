@@ -1,0 +1,89 @@
+:root{
+  --bg:#faf8f5; --surface:#ffffff; --ink:#2b2622; --muted:#8a7f74;
+  --line:#e9e2d9; --gold:#b9975b; --gold-soft:#f3ead9;
+  --rose:#b4552d; --rose-soft:#fbeee7;
+  --teal:#3d6b5e; --teal-soft:#e8f0ec;
+  --plum:#6d5570; --plum-soft:#f0eaf1;
+  --blue:#46617c; --blue-soft:#e9eff4;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.55; padding-bottom:48px;
+}
+.hero{padding:44px 20px 8px;text-align:center}
+.hero-kicker{letter-spacing:.42em;font-size:11px;color:var(--gold);text-indent:.42em}
+.hero h1{
+  font-family:"Songti SC","STSong","Noto Serif SC",serif;
+  font-size:40px;font-weight:600;letter-spacing:.14em;margin:10px 0 8px;
+}
+.hero-sub{color:var(--muted);font-size:14px;letter-spacing:.06em}
+.hero-line{width:56px;height:1px;background:var(--gold);margin:20px auto 14px}
+.hero-meta{font-size:12px;color:var(--muted);letter-spacing:.08em}
+
+.tabs{
+  display:flex;gap:6px;overflow-x:auto;padding:18px 16px 6px;
+  max-width:860px;margin:0 auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;
+}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab .count{font-size:11px;opacity:.65;margin-left:4px}
+
+.toolbar{max-width:860px;margin:0 auto;padding:8px 16px 4px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:transparent;color:var(--muted);
+  border-radius:999px;padding:4px 12px;font-size:12.5px;cursor:pointer;
+}
+.chip.active{background:var(--gold-soft);color:#7a5f2e;border-color:var(--gold)}
+.search{
+  margin-left:auto;border:1px solid var(--line);background:var(--surface);
+  border-radius:999px;padding:7px 14px;font-size:13.5px;min-width:170px;color:var(--ink);outline:none;
+}
+.search:focus{border-color:var(--gold)}
+
+main{max-width:860px;margin:0 auto;padding:6px 16px}
+.section-head{display:flex;align-items:baseline;gap:10px;margin:26px 2px 12px}
+.section-head h2{
+  font-family:"Songti SC","STSong","Noto Serif SC",serif;
+  font-size:19px;font-weight:600;letter-spacing:.1em;
+}
+.section-head .n{font-size:12px;color:var(--muted)}
+.section-head.urgent h2{color:var(--rose)}
+.section-head::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;display:flex;flex-direction:column;gap:7px;
+}
+.card.urgent{border-color:#eec9b8;background:linear-gradient(180deg,#fffaf7,#fff)}
+.card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.game{font-size:13px;font-weight:600;letter-spacing:.04em}
+.star{color:var(--gold);font-size:13px}
+.tag{font-size:11px;border-radius:999px;padding:2px 9px;letter-spacing:.05em}
+.tag-新卡{background:var(--rose-soft);color:var(--rose)}
+.tag-限时活动{background:var(--teal-soft);color:var(--teal)}
+.tag-周边{background:var(--plum-soft);color:var(--plum)}
+.tag-版本更新{background:var(--blue-soft);color:var(--blue)}
+.tag-新游上架{background:var(--gold-soft);color:#7a5f2e}
+.remain{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.remain.hot{color:var(--rose);font-weight:700}
+.card h3{font-size:16.5px;font-weight:600;line-height:1.4}
+.card .desc{font-size:13.5px;color:#5c534a}
+.card .dates{font-size:12.5px;color:var(--muted);letter-spacing:.03em}
+.card .src{font-size:12.5px;color:var(--gold);text-decoration:none}
+.card .src:active{text-decoration:underline}
+
+.empty{text-align:center;color:var(--muted);padding:56px 0;font-size:14px}
+.footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;padding:0 20px}
+.footer-small{margin-top:6px;letter-spacing:.06em}
