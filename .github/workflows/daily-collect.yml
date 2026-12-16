@@ -1,0 +1,39 @@
+# 游戏日历 · 每天自动搜集（全免费路线，复用联名活动日历做法）
+# 每天 00:10 UTC（北京时间 08:10）运行：Tavily 搜索 → Gemini 整理 →
+# 校验去重后合并进 data/events.json 并提交回仓库，Pages/Vercel 自动更新。
+# 首次使用前在仓库 Settings → Secrets and variables → Actions 配置：
+#   TAVILY_API_KEY、GEMINI_API_KEY（与联名活动日历同一套免费 key 即可）
+name: 每日搜集游戏情报
+
+on:
+  schedule:
+    - cron: '10 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 搜集并合并新条目
+        run: node scripts/collect.mjs
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: 提交数据更新
+        run: |
+          if git diff --quiet data/events.json; then
+            echo "今天没有新条目，不提交"
+          else
+            git config user.name "game-calendar-bot"
+            git config user.email "actions@github.com"
+            git add data/events.json
+            git commit -m "每日搜集更新 $(date -u +%F)"
+            git push
+          fi
